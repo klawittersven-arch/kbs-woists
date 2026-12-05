@@ -45,7 +45,7 @@ export function punkte(ms) {
   const f = Math.min(1, Math.max(0, (TEMPO_NULL - ms) / (TEMPO_NULL - TEMPO_VOLL)));
   return GRUNDPUNKTE + Math.round(TEMPOPUNKTE * f);
 }
-export const PUNKTE_TEXT = `Richtig: 50 Punkte, dazu bis zu 50 Tempopunkte (volle Tempopunkte in der ersten Sekunde, ab 4 Sekunden keine mehr). Falsch: Deine Punkte fallen auf 0. Es zählt dein Bestwert.`;
+export const PUNKTE_TEXT = `Richtig: 50 Punkte, dazu bis zu 50 Tempopunkte (volle Tempopunkte in der ersten Sekunde, ab 4 Sekunden keine mehr). Falsch: Ihre Punkte fallen auf 0. Es zählt Ihr Bestwert.`;
 
 // Rangfolge: höherer Bestwert vorn, bei Gleichstand mehr Treffer
 export function vergleich(a, b) {

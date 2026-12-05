@@ -313,7 +313,7 @@ test('Lehrkraft-Schlüssel schützt den Raum, Löschen beendet alles', async () 
   assert.ok(R.last(T, 'ended'));
 });
 
-test('Vorname reicht; gleicher Name → „Bist du das?“, „Ja“ übernimmt den Eintrag', async () => {
+test('Vorname reicht; gleicher Name → „Sind Sie das?“, „Ja“ übernimmt den Eintrag', async () => {
   const R = makeRoom();
   const T = R.conn();
   await R.logic.open(T, { code: 'ABCDE', role: 'teacher', key: 'k'.repeat(20) });

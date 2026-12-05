@@ -35,7 +35,7 @@ function connect() {
     onStatus: s => {
       netdot.dataset.s = s;
       if (s === 'offline' && net.stopped) {
-        if (net.stopped === 'no-room') show('noroom', `<div class="card"><h2>Raum nicht gefunden</h2><p>Zum Code <b>${esc(code)}</b> gibt es gerade kein Spiel. Ist die Lehrer-Seite am Beamer geöffnet? Scanne den QR-Code noch einmal.</p><button class="big-btn" id="btnRetry">Nochmal versuchen</button></div>`, () => { $('#btnRetry').onclick = () => location.reload(); });
+        if (net.stopped === 'no-room') show('noroom', `<div class="card"><h2>Raum nicht gefunden</h2><p>Zum Code <b>${esc(code)}</b> gibt es gerade kein Spiel. Ist die Lehrer-Seite am Beamer geöffnet? Scannen Sie den QR-Code noch einmal.</p><button class="big-btn" id="btnRetry">Nochmal versuchen</button></div>`, () => { $('#btnRetry').onclick = () => location.reload(); });
         else if (net.stopped === 'ended') show('ended', '<div class="card"><h2>Das Spiel ist beendet</h2><p>Die Lehrkraft hat die Sitzung geschlossen. Danke fürs Mitspielen!</p></div>');
       }
     },
@@ -50,7 +50,7 @@ function onMessage(m) {
     case 'you': you = m; update(); break;
     case 'q-ok': break;
     case 'ended': stopQuali(); stopFinal(); wachHalten(false); show('ended', '<div class="card"><h2>Das Spiel ist beendet</h2><p>Die Lehrkraft hat die Sitzung geschlossen. Danke fürs Mitspielen!</p></div>'); break;
-    case 'kicked': you = null; stopQuali(); stopFinal(); store('woists.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat deinen Namen entfernt. Du kannst dich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
+    case 'kicked': you = null; stopQuali(); stopFinal(); store('woists.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat Ihren Namen entfernt. Sie können sich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
     case 'adopt':   // dieses Handy übernimmt den vorhandenen Eintrag (gleicher Name, „Ja, das bin ich“)
       if (typeof m.pid === 'string' && /^[a-z0-9]{8,24}$/.test(m.pid)) { pid = m.pid; store('woists.pid', pid); if (netParams) netParams.pid = pid; }
       shown = '';
@@ -86,8 +86,8 @@ function update() {
 
 function waitCard(name) {
   return `<div class="card"><p class="eyebrow">Hallo ${esc(name)}!</p><h2>Gleich geht’s los</h2>
-    <p>Warte, bis die Lehrkraft das Qualifying startet. Alle spielen gleichzeitig auf dem eigenen Handy.</p><div class="waitdots"><i></i><i></i><i></i></div>
-    <p class="hint">So geht’s: Oben steht ein Begriff, z. B. „Kniescheibe“. Tippe auf der Abbildung auf die richtige Stelle. ${esc(PUNKTE_TEXT)}</p>
+    <p>Warten Sie, bis die Lehrkraft das Qualifying startet. Alle spielen gleichzeitig auf dem eigenen Handy.</p><div class="waitdots"><i></i><i></i><i></i></div>
+    <p class="hint">So geht’s: Oben steht ein Begriff, z. B. „Kniescheibe“. Tippen Sie auf der Abbildung auf die richtige Stelle. ${esc(PUNKTE_TEXT)}</p>
     <button class="ghost-btn" id="btnLeave">Nicht ${esc(name)}? Namen ändern</button></div>`;
 }
 function wireLeave() { const b = $('#btnLeave'); if (b) b.onclick = () => { store('woists.name', null); send({ t: 'leave' }); shown = ''; }; }
@@ -100,14 +100,14 @@ function nameFrage(name) {
   const err = $('#joinErr'); if (err) err.hidden = true;
   const box = document.createElement('div');
   box.id = 'nameFrage'; box.className = 'namensfrage';
-  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Bist du das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
+  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Sind Sie das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
     <button type="button" class="big-btn" id="btnIchBins">Ja, das bin ich</button>
     <button type="button" class="ghost-btn" id="btnAndere">Nein, ich bin jemand anderes</button>`;
   form.insertBefore(box, form.querySelector('button[type="submit"]'));
   $('#btnIchBins').onclick = () => { box.remove(); send({ t: 'join', ...letzteEingabe, ask: true, confirm: true }); };
   $('#btnAndere').onclick = () => {
     box.remove();
-    if (err) { err.textContent = 'Dann ergänze bitte den ersten Buchstaben deines Nachnamens.'; err.hidden = false; }
+    if (err) { err.textContent = 'Dann ergänzen Sie bitte den ersten Buchstaben Ihres Nachnamens.'; err.hidden = false; }
     const i = $('#fInit'); if (i) i.focus();
   };
 }
@@ -117,7 +117,7 @@ function joinForm() {
   const last = store('woists.name') || {};
   show('join', `<div class="card">
     <h2>Mitspielen</h2>
-    <p>Gib deinen Vornamen und den ersten Buchstaben deines Nachnamens ein. Der Name erscheint am Beamer.</p>
+    <p>Geben Sie Ihren Vornamen und den ersten Buchstaben Ihres Nachnamens ein. Der Name erscheint am Beamer.</p>
     <form id="joinForm" class="settings" autocomplete="off">
       <div class="row">
         <div class="field grow"><label for="fFirst">Vorname</label><input id="fFirst" maxlength="16" required value="${esc(last.first || '')}" autocapitalize="words" enterkeyhint="next"></div>
@@ -175,7 +175,7 @@ function quali() {
     const rest = startLokal - performance.now();
     if (rest <= 0) { countdown(null); return; }
     const sec = Math.ceil(rest / 1000);
-    countdown(sec <= 3 ? sec : '…', 'Lies den Begriff und tippe die Stelle an!');
+    countdown(sec <= 3 ? sec : '…', 'Begriff lesen und Stelle antippen!');
     Q.timers.push(setTimeout(cd, Math.min(250, rest)));
   };
   cd();
@@ -239,15 +239,15 @@ function qualiErgebnis() {
   const endstand = qi && !qi.open;
   const key = 'qres:' + best + ':' + n + ':' + me.rank + ':' + me.of + ':' + endstand;
   wachHalten(false);
-  const rank = endstand && me.rank > 0 ? `<div class="placebox">Platz ${me.rank} von ${me.of}</div>` : '<p class="hint">Gleich steht deine Platzierung fest …</p>';
+  const rank = endstand && me.rank > 0 ? `<div class="placebox">Platz ${me.rank} von ${me.of}</div>` : '<p class="hint">Gleich steht Ihre Platzierung fest …</p>';
   show(key, `<div class="card ${best ? 'good' : ''}">
       <p class="eyebrow">Qualifying</p>
       <h2>Zeit um!</h2>
       <div class="bigstat"><b>${best}</b><span>Punkte als Bestwert · ${r} von ${n} richtig</span></div>
       ${rank}
     </div>
-    ${liste.length ? `<div class="card"><h3>Das solltest du noch üben</h3>${begriffListe(liste)}</div>` : (n ? '<div class="card good"><h2>Alles richtig! 🎉</h2></div>' : '')}
-    <div class="card"><p>Die Besten kommen ins Finale am Beamer. Lass diese Seite offen.</p></div>`);
+    ${liste.length ? `<div class="card"><h3>Das sollten Sie noch üben</h3>${begriffListe(liste)}</div>` : (n ? '<div class="card good"><h2>Alles richtig! 🎉</h2></div>' : '')}
+    <div class="card"><p>Die Besten kommen ins Finale am Beamer. Lassen Sie diese Seite offen.</p></div>`);
 }
 
 function afterQuali() {
@@ -255,9 +255,9 @@ function afterQuali() {
   const best = me.q ? me.q.best : 0;
   show('after:' + best + ':' + me.rank + ':' + chosen, `<div class="card ${chosen ? 'good' : ''}">
       <p class="eyebrow">Qualifying beendet</p>
-      <h2>${chosen ? 'Du bist im Finale! 🎉' : 'Gleich kommt das Finale'}</h2>
+      <h2>${chosen ? 'Sie sind im Finale! 🎉' : 'Gleich kommt das Finale'}</h2>
       <div class="bigstat"><b>${best}</b><span>Punkte · Platz ${me.rank || '–'} von ${me.of}</span></div>
-      <p>${chosen ? 'Lass diese Seite offen. Im Finale steht der Begriff am Beamer und hier. Du tippst auf deinem Handy.' : 'Das Finale läuft am Beamer. Schau zu und rate im Kopf mit!'}</p>
+      <p>${chosen ? 'Lassen Sie diese Seite offen. Im Finale steht der Begriff am Beamer und hier. Sie tippen auf Ihrem Handy.' : 'Das Finale läuft am Beamer. Schauen Sie zu und raten Sie im Kopf mit!'}</p>
     </div>`);
 }
 
@@ -294,7 +294,7 @@ function zuschauer(f) {
       <ol class="olist">${list.map(x => `<li><span class="nr">${x.p}.</span><b>${esc(x.n)}</b></li>`).join('')}</ol></div>
       ${f.bisher && f.bisher.length ? `<div class="card"><h3>Die Begriffe im Finale</h3>${begriffListe(f.bisher, true)}</div>` : ''}`);
   }
-  return show('spec:' + f.nr, `<div class="card"><p class="eyebrow">Finale</p><h2>Schau zum Beamer! 👀</h2><p>Gerade spielen <b>${f.names.map(esc).join(', ')}</b> das Finale. Rate im Kopf mit!</p></div>`);
+  return show('spec:' + f.nr, `<div class="card"><p class="eyebrow">Finale</p><h2>Schauen Sie zum Beamer! 👀</h2><p>Gerade spielen <b>${f.names.map(esc).join(', ')}</b> das Finale. Raten Sie im Kopf mit!</p></div>`);
 }
 
 const stand = f => {
@@ -322,7 +322,7 @@ function planeFrage(f) {
     const g = you && you.final;
     if (!F || !g || g.nr !== F.nr || g.q !== F.q) return;
     // Nach dem Neuladen schon geantwortet?
-    if (g.me && g.me.ans) { fig().zeige(F.frage.b); fig().leeren(); return frageText('Getippt!', 'Schau zum Beamer, gleich kommt die Auflösung', 'warten'); }
+    if (g.me && g.me.ans) { fig().zeige(F.frage.b); fig().leeren(); return frageText('Getippt!', 'Schauen Sie zum Beamer, gleich kommt die Auflösung', 'warten'); }
     fig().zeige(F.frage.b); fig().leeren();
     frageAnzeigen(F.frage, `Begriff ${F.q + 1} von ${g.n} · Wo ist …`);
     fig().eingabe(true); F.offen = true;
@@ -347,7 +347,7 @@ function finalTap(x, y) {
   const r = fig().pruefe(x, y, F.frage.s);
   fig().punkt(r.x, r.y, 'neutral');
   send({ t: 'f', nr: F.nr, q: F.q, ok: r.ok, ms: Math.max(0, Math.round(serverNow() - F.startAt)), x: r.x, y: r.y, hit: r.hit });
-  frageText('Getippt!', 'Schau zum Beamer, gleich kommt die Auflösung', 'warten');
+  frageText('Getippt!', 'Schauen Sie zum Beamer, gleich kommt die Auflösung', 'warten');
   zeitbalken(null);
 }
 function zeitAbgelaufen() {
@@ -401,7 +401,7 @@ function finalEnde(f) {
     const sieger = f.names[f.places.indexOf(1)] || '';
     return `<div class="card ${win ? 'good' : ''}">
       <p class="eyebrow">Finale${f.revanche ? ' · Revanche' : ''}</p>
-      <h2>${win ? '🏆 Du hast gewonnen!' : `Platz ${place} 🎉`}</h2>
+      <h2>${win ? '🏆 Sie haben gewonnen!' : `Platz ${place} 🎉`}</h2>
       <div class="bigstat"><b>${me.best}</b><span>Punkte als Bestwert · ${me.r} von ${f.n} richtig</span></div>
       <p>${win ? 'Herzlichen Glückwunsch!' : `Stark gespielt! Sieg: <b>${esc(sieger)}</b>`}</p>
     </div>
@@ -420,7 +420,7 @@ window.__woists = { figur: () => figur, ziel: () => (Q && Q.spiel && Q.spiel.off
 
 // ---------------------------------------------------------------- Start
 if (!code) {
-  show('nocode', `<div class="card"><h2>Code eingeben</h2><p>Scanne den QR-Code am Beamer oder gib den Code ein, der dort oben rechts steht.</p>
+  show('nocode', `<div class="card"><h2>Code eingeben</h2><p>Scannen Sie den QR-Code am Beamer oder geben Sie den Code ein, der dort oben rechts steht.</p>
     <form id="codeForm" class="settings"><div class="field"><label for="fCode">Code</label><input id="fCode" maxlength="5" autocapitalize="characters" required></div><button class="big-btn">Weiter</button></form></div>`, () => {
     $('#codeForm').onsubmit = e => { e.preventDefault(); const c = $('#fCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length === 5) location.search = '?c=' + c; };
   });

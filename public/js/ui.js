@@ -39,9 +39,9 @@ export function ergebnisAnzeigen(res, stufe) {
   el.className = 'frage bad';
   const titel = res.why === 'zeit' ? 'Zeit um!' : res.why === 'stopp' ? 'Begriff beendet' : 'Daneben!';
   const got = res.why === 'falsch' ? getipptText(res.hit, stufe) : '';
-  el.innerHTML = `<small>${titel} Deine Punkte sind wieder bei 0.</small>
+  el.innerHTML = `<small>${titel} Ihre Punkte sind wieder bei 0.</small>
     <div class="aufl"><span>Gesucht:</span> <b>${esc(it.t)}</b>${it.a ? ` = ${esc(it.a)}` : ''}</div>
-    ${res.why === 'falsch' ? `<div class="aufl getippt"><span>Du hast getippt:</span> ${got ? esc(got) : 'eine Stelle ohne Begriff'}</div>` : ''}`;
+    ${res.why === 'falsch' ? `<div class="aufl getippt"><span>Sie haben getippt:</span> ${got ? esc(got) : 'eine Stelle ohne Begriff'}</div>` : ''}`;
 }
 
 export function zeitbalken(rest, gesamt) {

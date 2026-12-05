@@ -29,7 +29,7 @@ function seg(name, options, value) {
 }
 function rekordText() {
   const r = rekorde[rkey()];
-  return r ? `Dein Rekord mit diesen Einstellungen: <b>${r} Punkte</b>` : 'Jedes Spiel dauert 2 Minuten.';
+  return r ? `Ihr Rekord mit diesen Einstellungen: <b>${r} Punkte</b>` : 'Jedes Spiel dauert 2 Minuten.';
 }
 
 function aufraeumen() {
@@ -49,7 +49,7 @@ function menu() {
   panel.innerHTML = `
     <div class="card">
       <h2>Wo ist’s?</h2>
-      <p>Oben steht ein Begriff, z. B. „Kniescheibe“. Tippe auf der Abbildung so schnell wie möglich auf die richtige Stelle.</p>
+      <p>Oben steht ein Begriff, z. B. „Kniescheibe“. Tippen Sie auf der Abbildung so schnell wie möglich auf die richtige Stelle.</p>
       <p class="hint">${esc(PUNKTE_TEXT)}</p>
       <div class="settings">
         <div><div class="lbl">Thema</div>${seg('thema', THEMA_LISTE.map(k => [k, THEMEN[k].name]), opt.thema)}</div>
@@ -91,7 +91,7 @@ function start() {
   tapHandler = (x, y) => spiel && spiel.tap(x, y);
   endAt = performance.now() + 3000 + SPIELZEIT;
   let s = 3;
-  const cd = () => { if (s === 0) { countdown(null); return; } countdown(s, 'Lies den Begriff und tippe die Stelle an!'); s--; timers.push(setTimeout(cd, 1000)); };
+  const cd = () => { if (s === 0) { countdown(null); return; } countdown(s, 'Begriff lesen und Stelle antippen!'); s--; timers.push(setTimeout(cd, 1000)); };
   cd();
   timers.push(setTimeout(() => spiel && spiel.start(), 3000));
   const tick = () => {
@@ -125,7 +125,7 @@ function ende() {
       <button class="big-btn" id="btnAgain">Nochmal</button>
       <button class="ghost-btn" id="btnMenu">Einstellungen</button>
     </div>
-    ${liste.length ? `<div class="card"><h3>Das solltest du noch üben</h3>${begriffListe(liste)}</div>` : ''}`;
+    ${liste.length ? `<div class="card"><h3>Das sollten Sie noch üben</h3>${begriffListe(liste)}</div>` : ''}`;
   $('#btnAgain').onclick = start;
   $('#btnMenu').onclick = menu;
 }
@@ -144,12 +144,12 @@ function erkunden(bild) {
   tabs.innerHTML = BILD_LISTE.map(b => `<button type="button" data-b="${b}" aria-pressed="${b === bild}">${esc(BILDER[b].name)} ${BILDER[b].ansicht === 'von hinten' ? 'hinten' : 'vorn'}</button>`).join('');
   tabs.querySelectorAll('button').forEach(b => b.onclick = () => erkunden(b.dataset.b));
   fig().zeige(bild); fig().leeren(); fig().eingabe(true);
-  frageText('Tippe auf eine Stelle', `${BILDER[bild].name} · ${BILDER[bild].ansicht}`, 'warten');
+  frageText('Auf eine Stelle tippen', `${BILDER[bild].name} · ${BILDER[bild].ansicht}`, 'warten');
   tapHandler = (x, y) => {
     fig().leeren();
     const kette = fig().stellenAn(x, y).filter(hatName);
     const p = fig().zuSvg(x, y);
-    if (!kette.length) { fig().punkt(p.x, p.y, 'neutral'); return frageText('Hier ist kein Begriff hinterlegt', 'Tippe auf eine andere Stelle', 'warten'); }
+    if (!kette.length) { fig().punkt(p.x, p.y, 'neutral'); return frageText('Hier ist kein Begriff hinterlegt', 'Auf eine andere Stelle tippen', 'warten'); }
     fig().markiere(kette[0], 'info');
     const n = name(kette[0], opt.stufe);
     const teil = kette.slice(1).map(s => name(s, opt.stufe)).filter(Boolean).map(x => x.t);
