@@ -36,7 +36,7 @@ Genauso wie bei KBS Simon says, KBS-Kart und Tetris:
 ## Ablauf im Unterricht
 
 1. **Lehrer-Link am Laptop öffnen**, Beamer und Lautsprecher an, **F** für Vollbild. Oben rechts steht der Code der Sitzung.
-2. **Anmeldung:** Die SuS scannen den QR-Code und geben Vornamen und den ersten Buchstaben des Nachnamens ein (z. B. „Lena K.“). Die Namen erscheinen am Beamer. Mit **×** entfernst du unpassende Namen.
+2. **Anmeldung:** Die SuS scannen den QR-Code und geben Vornamen und den ersten Buchstaben des Nachnamens ein (z. B. „Lena K.“). Die Namen erscheinen am Beamer. Mit **×** entfernst du unpassende Namen. Der Vorname reicht; gibt es ihn schon, fragt das Handy „Bist du das?“ – **Ja** übernimmt den vorhandenen Eintrag samt Stand (z. B. anderes Handy oder anderer Browser), **Nein** bittet um den Anfangsbuchstaben. So steht niemand doppelt am Beamer.
 3. **Einstellungen** (unter den Namen, bleiben gespeichert):
    - **Thema:** Skelett, Muskeln, Organe oder Alles gemischt.
    - **Begriffe:** **Einfach** (deutsche Wörter: Schienbein, Kapuzenmuskel, Leber …) oder **Schwer** (Fachbegriffe: Tibia, M. trapezius, Hepar …). Bei „Schwer“ kommen zusätzlich feinere Begriffe dran (z. B. Ossa carpi, M. vastus lateralis). In der Auflösung steht immer beides da.
@@ -132,7 +132,7 @@ Neue Stellen (z. B. Bauchnabel) müssen in den Abbildungen gezeichnet werden (`p
 
 ## Datenschutz
 
-- **Gespeichert wird nur:** Vorname mit Anfangsbuchstabe des Nachnamens und die Spielergebnisse. Keine Konten, keine E-Mail-Adressen, keine Cookies, keine Werbung, kein Tracking.
+- **Gespeichert wird nur:** Vorname (ggf. mit Anfangsbuchstabe des Nachnamens) und die Spielergebnisse. Keine Konten, keine E-Mail-Adressen, keine Cookies, keine Werbung, kein Tracking.
 - Die Daten liegen im Klassenraum-Speicher bei Cloudflare und werden **6 Stunden nach der letzten Änderung automatisch gelöscht**. Sofort löschen: **Sitzung → Sitzung beenden und Daten jetzt löschen**.
 - Im Browser der Handys speichert die Seite eine zufällige Geräte-Kennung und den zuletzt eingegebenen Namen. Die Übungsseite speichert nur die eigenen Rekorde im Browser.
 - Abbildungen, Schriften und Programmbibliotheken liegen im Projekt selbst. Die Seiten laden nichts von Google oder anderen Drittanbietern nach.
